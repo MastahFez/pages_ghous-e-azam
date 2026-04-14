@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- SEO -->
+  <title>Ghous-e-Azam Islamic Center</title>
+  <meta name="description" content="Welcome to Ghous-e-Azam Islamic Center — prayer times, community updates, and more." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ghous-e-azam.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://ghous-e-azam.com/" />
+  <meta property="og:title"       content="Ghous-e-Azam Islamic Center" />
+  <meta property="og:description" content="Prayer times, community updates, and more." />
+  <meta property="og:image"       content="https://ghous-e-azam.com/og-image.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Ghous-e-Azam Islamic Center" />
+  <meta name="twitter:description" content="Prayer times, community updates, and more." />
+  <meta name="twitter:image"       content="https://ghous-e-azam.com/og-image.jpg" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PlaceOfWorship",
+    "name": "Ghous-e-Azam Islamic Center",
+    "url": "https://ghous-e-azam.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Example Street",
+      "addressLocality": "City",
+      "addressRegion": "State",
+      "postalCode": "00000"
+    },
+    "telephone": "+1-555-000-0000",
+    "sameAs": ["https://www.facebook.com/GhouseAzam.masjid"]
+  }
+  </script>
+
+  <meta http-equiv="Referrer-Policy"        content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --clr-bg:         #0d1f0f;
+      --clr-bg2:        #132716;
+      --clr-bg3:        #1a3520;
+      --clr-gold:       #c9a84c;
+      --clr-gold-light: #e2c47a;
+      --clr-gold-dim:   rgba(201,168,76,0.2);
+      --clr-text:       #e8dfc8;
+      --clr-text-muted: #8a8070;
+      --clr-border:     rgba(201,168,76,0.18);
+      --font-display:   'Amiri', Georgia, serif;
+      --font-body:      'Nunito', system-ui, sans-serif;
+      --banner-h:       56px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      display: flex; flex-direction: column;
+      background: var(--clr-bg); color: var(--clr-text);
+      font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+    }
+
+    a { color: var(--clr-gold); text-decoration: none; }
+    a:hover { color: var(--clr-gold-light); }
+
+    /* == PRAYER BANNER ========================================== */
+    #prayer-banner {
+      flex-shrink: 0; height: var(--banner-h);
+      background: var(--clr-bg2); border-bottom: 1px solid var(--clr-border);
+      display: flex; align-items: center; padding: 0 1.25rem; overflow: hidden;
+    }
+
+    .banner-brand {
+      font-family: var(--font-display); font-size: 1.2rem;
+      color: var(--clr-gold); white-space: nowrap;
+      margin-right: 1.25rem; flex-shrink: 0;
+    }
+
+    .banner-divider {
+      width: 1px; height: 28px; background: var(--clr-border);
+      margin-right: 1.25rem; flex-shrink: 0;
+    }
+
+    .banner-prayers {
+      display: flex; align-items: stretch;
+      flex: 1; overflow: hidden; height: 100%;
+    }
+
+    .banner-prayer {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 0 0.9rem; border-right: 1px solid var(--clr-border);
+      flex: 1; min-width: 0; gap: 1px;
+    }
+
+    .banner-prayer:first-child { border-left: 1px solid var(--clr-border); }
+    .banner-prayer.next { background: rgba(201,168,76,0.07); }
+    .bp-label-row { display: flex; align-items: center; gap: 4px; }
+
+    .bp-name {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--clr-text-muted); line-height: 1;
+    }
+
+    .bp-next-badge {
+      font-size: 0.52rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--clr-bg); background: var(--clr-gold);
+      padding: 1px 4px; border-radius: 3px; line-height: 1.4;
+    }
+
+    .bp-time {
+      font-family: var(--font-display); font-size: 0.92rem;
+      color: var(--clr-gold); line-height: 1;
+    }
+
+    .banner-prayer.next .bp-time { color: var(--clr-gold-light); }
+
+    .banner-date {
+      margin-left: 1.25rem; flex-shrink: 0; text-align: right;
+      font-size: 0.68rem; color: var(--clr-text-muted); line-height: 1.5;
+    }
+
+    /* == SPLIT ================================================== */
+    #split {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden; min-height: 0;
+    }
+
+    .panel { display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+
+    .panel-header {
+      flex-shrink: 0; display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 1.25rem; background: var(--clr-bg2);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .panel-header-title {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--clr-text-muted);
+    }
+
+    .panel-header-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #1877F2; flex-shrink: 0;
+    }
+
+    .panel-body { flex: 1; overflow-y: auto; min-height: 0; }
+    .panel-body::-webkit-scrollbar { width: 4px; }
+    .panel-body::-webkit-scrollbar-track { background: transparent; }
+    .panel-body::-webkit-scrollbar-thumb { background: var(--clr-gold-dim); border-radius: 2px; }
+
+    /* == LEFT: RSS FEED ========================================= */
+    #panel-fb { border-right: 1px solid var(--clr-border); }
+    #feed-container { display: flex; flex-direction: column; }
+
+    .feed-state {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 0.75rem; padding: 3rem 2rem;
+      color: var(--clr-text-muted); font-size: 0.85rem;
+      text-align: center; min-height: 200px;
+    }
+
+    .feed-spinner {
+      width: 28px; height: 28px;
+      border: 2px solid var(--clr-gold-dim); border-top-color: var(--clr-gold);
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .post-card {
+      display: flex; flex-direction: column; gap: 0.55rem;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--clr-border);
+      transition: background 0.15s; text-decoration: none;
+      color: inherit; cursor: pointer;
+    }
+
+    .post-card:hover { background: rgba(201,168,76,0.04); }
+
+    .post-card-img {
+      width: 100%; border-radius: 7px; object-fit: cover;
+      max-height: 200px; display: block; background: var(--clr-bg3);
+    }
+
+    .post-card-text {
+      font-size: 0.85rem; color: var(--clr-text); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .post-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; color: var(--clr-text-muted);
+    }
+
+    .post-card-link { color: var(--clr-gold); font-weight: 600; }
+
+    /* == RIGHT: INFO PLACEHOLDERS =============================== */
+    .info-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .ph-card {
+      background: var(--clr-bg2); border: 1px dashed rgba(201,168,76,0.25);
+      border-radius: 10px; padding: 1rem 1.25rem;
+    }
+
+    .ph-card-title {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--clr-gold); margin-bottom: 0.5rem;
+    }
+
+    .ph-card p { font-size: 0.82rem; color: var(--clr-text-muted); font-style: italic; }
+    .ph-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .ph-card li {
+      font-size: 0.82rem; color: var(--clr-text-muted);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .ph-card li::before {
+      content: ''; width: 4px; height: 4px;
+      border-radius: 50%; background: var(--clr-gold-dim); flex-shrink: 0;
+    }
+
+    .ph-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.28rem 0; border-bottom: 1px solid var(--clr-border);
+      font-size: 0.82rem; color: var(--clr-text-muted);
+    }
+
+    .ph-row:last-child { border-bottom: none; }
+    .ph-row strong { color: var(--clr-text); font-weight: 600; }
+
+    /* == MOBILE ================================================= */
+    @media (max-width: 768px) {
+      html, body { overflow: auto; height: auto; }
+      #split { grid-template-columns: 1fr; overflow: visible; height: auto; }
+      #panel-fb { height: 560px; border-right: none; border-bottom: 1px solid var(--clr-border); }
+      .panel-body { overflow-y: auto; }
+      .info-body { overflow: visible; height: auto; }
+      #prayer-banner { height: auto; flex-wrap: wrap; row-gap: 0.5rem; padding: 0.6rem 1rem; }
+      .banner-prayers { flex-wrap: wrap; height: auto; gap: 0.4rem; }
+      .banner-prayer {
+        flex: none; min-width: 72px;
+        border: 1px solid var(--clr-border) !important;
+        border-radius: 6px; padding: 0.35rem 0.65rem;
+      }
+      .banner-date { width: 100%; text-align: left; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="prayer-banner" role="banner" aria-label="Daily prayer times">
+    <span class="banner-brand">غوثِ اعظم</span>
+    <div class="banner-divider" aria-hidden="true"></div>
+    <div class="banner-prayers" id="bannerPrayers" role="list" aria-label="Prayer times"></div>
+    <div class="banner-date" id="bannerDate" aria-live="polite"></div>
+  </div>
+
+  <div id="split">
+
+    <div class="panel" id="panel-fb">
+      <div class="panel-header">
+        <div class="panel-header-dot" aria-hidden="true"></div>
+        <span class="panel-header-title">Community Feed</span>
+        <span id="feed-status" style="margin-left:auto;font-size:0.65rem;color:var(--clr-text-muted);"></span>
+      </div>
+      <div class="panel-body">
+        <div id="feed-container">
+          <div class="feed-state" id="feed-loading" aria-live="polite">
+            <div class="feed-spinner" aria-hidden="true"></div>
+            <span>Loading posts...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-info">
+      <div class="panel-header">
+        <span class="panel-header-title">Information</span>
+      </div>
+      <div class="panel-body">
+        <div class="info-body">
+
+          <div class="ph-card">
+            <div class="ph-card-title">About the Masjid</div>
+            <p>Replace with a welcome message, the masjid's history, or a note from the imam.</p>
+          </div>
+
+          <div class="ph-card">
+            <div class="ph-card-title">Services &amp; Programs</div>
+            <ul>
+              <li>Quran classes — Saturdays &amp; Sundays (placeholder)</li>
+              <li>Sisters' Halaqa — Wednesdays (placeholder)</li>
+              <li>Youth group — bi-weekly Sundays (placeholder)</li>
+              <li>New Muslim support — by appointment (placeholder)</li>
+            </ul>
+          </div>
+
+          <div class="ph-card">
+            <div class="ph-card-title">Masjid Hours</div>
+            <div class="ph-row"><span>Weekdays</span><strong>Fajr – Isha + 30 min (placeholder)</strong></div>
+            <div class="ph-row"><span>Friday</span><strong>Opens 11:30 AM (placeholder)</strong></div>
+            <div class="ph-row"><span>Ramadan</span><strong>Extended — see Facebook (placeholder)</strong></div>
+          </div>
+
+          <div class="ph-card">
+            <div class="ph-card-title">Upcoming Events</div>
+            <p>Add event listings here, or embed a Google Calendar.</p>
+          </div>
+
+          <div class="ph-card">
+            <div class="ph-card-title">Donate / Sadaqah</div>
+            <p>Add a Zelle number, PayPal link, or other donation method here.</p>
+          </div>
+
+          <div class="ph-card">
+            <div class="ph-card-title">Contact</div>
+            <div class="ph-row"><span>Address</span><strong>123 Example St, City, ST (placeholder)</strong></div>
+            <div class="ph-row"><span>Phone</span><strong>(555) 000-0000 (placeholder)</strong></div>
+            <div class="ph-row"><span>Email</span><strong>info@ghous-e-azam.com (placeholder)</strong></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       PRAYER DATA — update weekly or wire up aladhan.com API
+       ============================================================ */
+    const PRAYER_DATA = [
+      { name: "Fajr",    time: "5:34 AM"  },
+      { name: "Sunrise", time: "7:02 AM"  },
+      { name: "Dhuhr",   time: "12:38 PM" },
+      { name: "Asr",     time: "3:52 PM"  },
+      { name: "Maghrib", time: "6:14 PM"  },
+      { name: "Isha",    time: "7:44 PM"  },
+    ];
+
+    const RSS_FEED_URL = "https://rss.app/feeds/IWjWimQFmHJqSxVR.xml";
+    const FB_PAGE_URL  = "https://www.facebook.com/GhouseAzam.masjid";
+
+    /*
+      CORS proxy chain — tried in order until one succeeds.
+      - Direct fetch works when deployed (GitHub Pages, Cloudflare Pages).
+      - corsproxy.io and allorigins are free fallbacks for local testing.
+    */
+    const PROXY_URLS = [
+      RSS_FEED_URL,
+      `https://corsproxy.io/?${encodeURIComponent(RSS_FEED_URL)}`,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_FEED_URL)}`,
+    ];
+
+    /* ============================================================
+       PRAYER BANNER
+       ============================================================ */
+    (function () {
+      const container = document.getElementById("bannerPrayers");
+      const dateEl    = document.getElementById("bannerDate");
+      if (!container) return;
+
+      const toMin = (str) => {
+        const m = str.match(/(\d+):(\d+)\s*(AM|PM)/i);
+        if (!m) return -1;
+        let h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+        if (m[3].toUpperCase() === "PM" && h !== 12) h += 12;
+        if (m[3].toUpperCase() === "AM" && h === 12) h = 0;
+        return h * 60 + min;
+      };
+
+      const now    = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      let nextIdx  = -1;
+
+      PRAYER_DATA.forEach((p, i) => {
+        if (p.name === "Sunrise") return;
+        if (nextIdx === -1 && toMin(p.time) > nowMin) nextIdx = i;
+      });
+
+      PRAYER_DATA.forEach((p, i) => {
+        const isNext = i === nextIdx;
+        const el = document.createElement("div");
+        el.className = "banner-prayer" + (isNext ? " next" : "");
+        el.setAttribute("role", "listitem");
+        el.innerHTML = `
+          <div class="bp-label-row">
+            <span class="bp-name">${p.name}</span>
+            ${isNext ? `<span class="bp-next-badge">Next</span>` : ""}
+          </div>
+          <span class="bp-time">${p.time}</span>
+        `;
+        container.appendChild(el);
+      });
+
+      const days   = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      dateEl.innerHTML = `${days[now.getDay()]}<br>${months[now.getMonth()]} ${now.getDate()}`;
+    })();
+
+    /* ============================================================
+       RSS FEED — try each proxy in sequence until one works
+       ============================================================ */
+    (function () {
+      const container = document.getElementById("feed-container");
+      const loadingEl = document.getElementById("feed-loading");
+      const statusEl  = document.getElementById("feed-status");
+
+      function showError(msg) {
+        if (loadingEl) loadingEl.remove();
+        container.innerHTML = `
+          <div class="feed-state">
+            <p>${msg}</p>
+            <a href="${FB_PAGE_URL}" target="_blank" rel="noopener noreferrer"
+               style="color:var(--clr-gold);font-weight:600;">
+              Visit our Facebook page &rarr;
+            </a>
+          </div>`;
+      }
+
+      function formatDate(str) {
+        if (!str) return "";
+        const d = new Date(str);
+        if (isNaN(d)) return "";
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      }
+
+      function parseAndRender(xml) {
+        const doc   = new DOMParser().parseFromString(xml, "text/xml");
+        if (doc.querySelector("parsererror")) throw new Error("XML parse error");
+
+        const items = Array.from(doc.querySelectorAll("item"));
+        if (!items.length) { showError("No posts found."); return; }
+
+        if (loadingEl) loadingEl.remove();
+        if (statusEl) statusEl.textContent = `${items.length} posts`;
+
+        items.forEach((item) => {
+          const link    = item.querySelector("link")?.textContent?.trim() || FB_PAGE_URL;
+          const pubDate = item.querySelector("pubDate")?.textContent?.trim() || "";
+          const title   = item.querySelector("title")?.textContent?.trim() || "";
+
+          /* description may wrap an <img> */
+          const descRaw = item.querySelector("description")?.textContent?.trim() || "";
+          const tmpDiv  = document.createElement("div");
+          tmpDiv.innerHTML = descRaw;
+          const descImgSrc = tmpDiv.querySelector("img")?.src || null;
+          const descText   = (tmpDiv.textContent || "").trim();
+
+          /* media:content url */
+          const mediaEl  = item.getElementsByTagNameNS("http://search.yahoo.com/mrss/", "content")[0];
+          const mediaUrl = mediaEl?.getAttribute("url") || null;
+
+          const imgUrl  = mediaUrl || descImgSrc || null;
+          const rawText = descText || (title !== "Masjid Ghouse-Azam Posted" ? title : "");
+          const text    = rawText.length > 320 ? rawText.slice(0, 320) + "…" : rawText;
+
+          const card = document.createElement("a");
+          card.className = "post-card";
+          card.href      = link;
+          card.target    = "_blank";
+          card.rel       = "noopener noreferrer";
+          card.setAttribute("aria-label", "View post on Facebook");
+
+          card.innerHTML = `
+            ${imgUrl ? `<img class="post-card-img" src="${imgUrl}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
+            ${text   ? `<div class="post-card-text">${text}</div>` : ""}
+            <div class="post-card-meta">
+              <span>${formatDate(pubDate)}</span>
+              <span class="post-card-link">View post &rarr;</span>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+      }
+
+      /* Try each URL in sequence, stop at first success */
+      async function tryFetch(urls) {
+        for (const url of urls) {
+          try {
+            const r = await fetch(url);
+            if (!r.ok) continue;
+            const xml = await r.text();
+            parseAndRender(xml);
+            return; /* success — stop trying */
+          } catch (e) {
+            /* this proxy failed, try next */
+          }
+        }
+        showError("Could not load feed right now.");
+      }
+
+      tryFetch(PROXY_URLS);
+    })();
+  </script>
+
+</body>
+</html>
